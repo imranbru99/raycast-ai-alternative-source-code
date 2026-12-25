@@ -35,7 +35,9 @@ var Brand = platform.Brand{
 	Nav: []platform.NavItem{
 		{Href: "/app/shelf", Label: "Shelf", Icon: "layers", Min: "viewer"}, {Href: "/app/reviews", Label: "Reviews", Icon: "check", Min: "editor"}, {Href: "/app/history", Label: "History", Icon: "clock", Min: "viewer"}, {Href: "/app/housewords", Label: "House words", Icon: "book", Min: "viewer"}, {Href: "/app/presets", Label: "Presets", Icon: "chat", Min: "viewer"}, {Href: "/app/client", Label: "Command line", Icon: "code", Min: "viewer"}, {Href: "/app/port", Label: "Import and export", Icon: "share", Min: "viewer"},
 	},
-	Metrics:   map[string]string{"answers": "model answers"},
+	Metrics: map[string]string{"answers": "model answers"},
+	Post: platform.Post{Title: "Give your tricks a name", Summary: "Every team has knowledge that lives in one head.",
+		Body: "Somebody knows how to turn the export into a clean list. Somebody else has the perfect reply to a difficult customer. When they are on holiday, both are on holiday.\n\nWhenever you do the same small thing for the third time, write it down as a command with a verb and a noun: “clean list”, “thank customer”, “open report”. Show it to one colleague. If they can use it without a question, it is ready to be shared.\n\nTabstop shows what a command does before it runs. That makes it easy to trust a trick you did not invent."},
 	About:     []string{"Every team has somebody who knows the trick: how to turn the export into a clean list, how to phrase the difficult reply, which address opens the right report. The trick usually lives in one person's notes.", "Tabstop gives such tricks a name and a place. Everybody can read what a command does before they use it, and it does the same thing tomorrow."},
 	DocsIntro: "Run commands from scripts with a personal key, and manage presets and house words with a workspace key.",
 }
