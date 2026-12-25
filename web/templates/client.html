@@ -1,0 +1,10 @@
+{{define "page"}}{{template "apptop" .}}{{if .Secret}}<div class="card secret"><b>Copy this key now. It is not shown again.</b><input readonly value="{{.Secret}}" aria-label="New key"></div>{{end}}
+<p class="lead2">Run the same commands in a terminal. The client reads standard input and writes the result to standard output, so it fits between other programs.</p><div class="grid2"><section class="card"><h3>1. Get the client</h3><pre>git clone {{.Brand.Repo}}
+cd raycast-ai-alternative-source-code
+go build -o tabstop ./cmd/tabstop</pre></section><section class="card"><h3>2. Tell it where to go</h3><pre>./tabstop login {{.Base}}</pre><p class="note">It asks for a key and stores it in a file that only you can read. In scripts, set <code>TABSTOP_URL</code> and <code>TABSTOP_KEY</code> instead.</p></section></div>
+<section class="card"><h3>3. Use it</h3><pre>tabstop run tidy-list &lt; notes.txt
+git log --format=%s -20 | tabstop run clean-pasted-text
+tabstop snippet reply-later --arg who=Ines
+tabstop link look-up-a-word --arg word=shelf</pre></section>
+<form method="post" action="/app/client" class="card form inline"><label>New key for<input name="name" required maxlength="60" placeholder="Laptop"></label><button class="btn">Create key</button></form>
+<div class="card scroll"><table><tr><th>Name</th><th>Key</th><th>Made</th><th>Last used</th><th></th></tr>{{range .Keys}}<tr><td>{{.name}}</td><td><code>{{.prefix}}…</code></td><td>{{ago .created_at}}</td><td>{{ago .last_used}}</td><td><form method="post" action="/app/client/{{.id}}/remove"><button class="btn small bad" data-confirm="Remove this key? Scripts that use it stop working.">Remove</button></form></td></tr>{{else}}<tr><td colspan="5" class="empty">No keys yet.</td></tr>{{end}}</table></div><p class="note">A key opens your shelf and the team shelf, and nothing else in the app. It stops working when you leave the workspace.</p>{{template "append" .}}{{end}}
